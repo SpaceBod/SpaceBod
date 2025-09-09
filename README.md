@@ -5,7 +5,10 @@
 </h1>
 
 <p align='center'>
-  4th Year EIE Student at Imperial College London
+  MEng EIE Imperial College
+</p>
+<p align='center'>
+  Building Robots at KAIKAKU.AI
 </p>
 
 
@@ -30,10 +33,6 @@
 </p>
 <p align='center'>
 <img src="https://img.shields.io/badge/Apple%20laptop-333333?style=for-the-badge&logo=apple&logoColor=white" />
-</p>
-
-<p align='center'>
-  📫 How to reach me: <a href='mailto:gianluca.fenocchi@imperial.ac.uk'>gianluca.fenocchi@imperial.ac.uk</a>
 </p>
 
 <p align='center'>
