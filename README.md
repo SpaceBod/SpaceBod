@@ -5,10 +5,10 @@
 </h1>
 
 <p align='center'>
-  MEng EIE Imperial College
+  Imperial College MEng 2024
 </p>
 <p align='center'>
-  Building Robots at KAIKAKU.AI
+  Building Robots at REEF & KAIKAKU.AI
 </p>
 
 
