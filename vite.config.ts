@@ -1,3 +1,5 @@
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -20,7 +22,44 @@ function markdown(): Plugin {
   }
 }
 
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+function staticRoutes(): Plugin {
+  let outDir = 'dist'
+  return {
+    name: 'static-routes',
+    apply: 'build',
+    configResolved(c) {
+      outDir = c.build.outDir
+    },
+    closeBundle() {
+      const shell = readFileSync(join(outDir, 'index.html'), 'utf8')
+      const page = (route: string, title?: string, description?: string) => {
+        let html = shell
+        if (title) html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)} · Gian-Luca Fenocchi</title>`)
+        if (description) html = html.replace(/(<meta name="description" content=")[^"]*/, `$1${esc(description)}`)
+        const file = join(outDir, `${route}.html`)
+        mkdirSync(dirname(file), { recursive: true })
+        writeFileSync(file, html)
+      }
+      page('projects', 'Projects')
+      page('work', 'Projects')
+      for (const file of readdirSync('src/content/projects').filter((f) => f.endsWith('.md') && !f.startsWith('_'))) {
+        const m = readFileSync(join('src/content/projects', file), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)
+        const fm = m ? (parse(m[1]) ?? {}) : {}
+        if (fm.draft) continue
+        page(`projects/${file.replace(/\.md$/, '')}`, fm.title ? String(fm.title) : undefined, fm.summary ? String(fm.summary) : undefined)
+      }
+      page('photography', 'Photography')
+      for (const d of readdirSync('src/content/photography', { withFileTypes: true })) {
+        if (d.isDirectory() && !d.name.startsWith('_')) page(`photography/${d.name}`)
+      }
+      writeFileSync(join(outDir, '404.html'), shell)
+    },
+  }
+}
+
 export default defineConfig({
   base,
-  plugins: [markdown(), react(), tailwindcss(), imagetools()],
+  plugins: [markdown(), react(), tailwindcss(), imagetools(), staticRoutes()],
 })
