@@ -16,6 +16,7 @@ export type Album = {
   title: string
   description?: string
   order: number
+  home: boolean
   cover: Photo
   photos: Photo[]
   source: 'local' | 'cloudinary'
@@ -25,6 +26,7 @@ type AlbumMeta = {
   title?: string
   description?: string
   order?: number
+  home?: boolean
   cover?: string
   captions?: Record<string, string>
 }
@@ -68,8 +70,10 @@ function localAlbums(): Album[] {
       title: meta.title ?? titleCase(slug),
       description: meta.description,
       order: meta.order ?? 100,
+      home: meta.home ?? true,
       cover,
-      photos,
+      // The cover leads the album, so it's the first frame people see.
+      photos: [cover, ...photos.filter((p) => p !== cover)],
       source: 'local',
     })
   }
@@ -116,7 +120,7 @@ function toAlbums(cloud: string, resources: CloudResource[]): Album[] {
   }
   return [...groups].map(([slug, g]) => {
     const photos = g.photos.sort((a, b) => b.at.localeCompare(a.at))
-    return { slug, title: g.title, order: 0, cover: photos[0], photos, source: 'cloudinary' as const }
+    return { slug, title: g.title, order: 0, home: true, cover: photos[0], photos, source: 'cloudinary' as const }
   })
 }
 

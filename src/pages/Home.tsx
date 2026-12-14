@@ -16,7 +16,7 @@ const HERO_LABEL =
 export function Home() {
   const scene = useMemo(() => createCreation(), [])
   const { albums } = usePhotoLibrary()
-  const strip = albums.slice(0, 4)
+  const strip = albums.filter((a) => a.home).slice(0, 4)
 
   return (
     <>

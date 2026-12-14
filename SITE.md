@@ -31,8 +31,10 @@ Drop images into `src/content/photography/<album-folder>/`. A new folder is a ne
 Optional `album.json` in the folder:
 
 ```json
-{ "title": "Thailand", "description": "…", "order": 1, "cover": "thai3.jpg", "captions": { "thai1.jpg": "Bangkok" } }
+{ "title": "Thailand Showcase", "description": "…", "order": 1, "cover": "thai3.jpg", "home": false, "captions": { "thai1.jpg": "Bangkok" } }
 ```
+
+The cover leads the album and stands in for it on the home page. `"home": false` keeps an album off the home page strip.
 
 You can do this from the GitHub website (Add file → Upload files). Every push rebuilds the site in about a minute,
 and the build makes resized WebP copies automatically.
