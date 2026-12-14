@@ -2,7 +2,7 @@ export const site = {
   name: 'Gian-Luca Fenocchi',
   shortName: 'Luca F',
   tagline: 'Software engineer, working in robotics.',
-  intro: 'I design and build systems end to end, from the architecture down to the firmware and PCBs underneath. Currently building robots.',
+  intro: 'I design and build systems end to end, from the architecture down to the firmware and PCBs underneath.',
   email: 'gianluca@fenocchi.net',
   links: [
     { label: 'GitHub', href: 'https://github.com/SpaceBod' },
