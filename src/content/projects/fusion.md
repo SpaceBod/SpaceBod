@@ -6,7 +6,7 @@ role: Lead software engineer
 where: KAIKAKU
 period: 2024 – 2026
 tags: [ROS 2, ESP32, FreeRTOS, Protobuf]
-order: 3
+order: 4
 ---
 
 Fusion builds bowls. Each bowl drops onto a conveyor, passes stations that add solid ingredients by weight and then sauces, and is lifted out at the end, ready to serve. The latest robot makes up to 360 bowls an hour in the footprint of a small café. It ran at Common Room, KAIKAKU's own restaurant in London, and in an on-site pilot at Honi Poke. The [ordering platform](/projects/ordering-platform) page covers how orders reached it.

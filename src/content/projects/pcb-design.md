@@ -6,7 +6,7 @@ role: PCB designer
 where: KAIKAKU and freelance
 period: 2024 – now
 tags: [PCB design, ESP32-S3, Motor control, Power electronics]
-order: 5
+order: 6
 ---
 
 Most of my PCB work has been for the robots at KAIKAKU, with personal projects and contract work alongside. I design in EasyEDA Pro.

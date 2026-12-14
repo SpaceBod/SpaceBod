@@ -5,7 +5,7 @@ summary: A Minecraft mod that ran community shader packs on the game's Vulkan re
 role: Personal project
 period: 2026
 tags: [Vulkan, Java, GLSL, SPIR-V]
-order: 6
+order: 7
 ---
 
 Shader packs are community-made graphics mods for Minecraft that add lighting, shadows and reflections. The game now has a Vulkan renderer, but the packs were all written for OpenGL. My first shader engine translated them to run natively on Vulkan, with no changes needed from the pack authors. It has passed 12k downloads, and I've shelved it for now while I work on a rebuild.

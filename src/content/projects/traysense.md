@@ -6,7 +6,7 @@ role: Analysis and firmware
 where: KAIKAKU
 period: 2026
 tags: [Python, NumPy, Signal processing, ESP32]
-order: 7
+order: 8
 ---
 
 Traysense is a force plate that sits beneath a standard catering tray on a food counter. Four load cells, one in each corner, report weight five times a second, and a row of plates along the counter shows how much of each ingredient is being served. It was piloted with Tortilla and The Salad Project.

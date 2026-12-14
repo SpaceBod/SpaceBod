@@ -6,7 +6,7 @@ role: Lead software engineer
 where: KAIKAKU
 period: 2024 – 2026
 tags: [Azure Functions, TypeScript, React Native, Postgres]
-order: 4
+order: 5
 ---
 
 KAIKAKU ran Common Room, a London restaurant where [Fusion](/projects/fusion) made the bowls and which turned over about £1m a year. I led the software that took its orders and payments and delivered them to the robot.

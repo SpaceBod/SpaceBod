@@ -10,7 +10,7 @@ cover: quadrex.png
 links:
   - label: Repository
     href: https://github.com/SpaceBod/QuadREX
-order: 8
+order: 9
 ---
 
 QuadREX is a low-cost quadruped for search and rescue, designed to be deployed in numbers across a disaster site or other hazardous area. Each robot maps its surroundings, looks for people and talks to anyone it finds, collecting basic medical details for the rescue team. That brief set the constraints: every robot had to be low-cost and able to work on its own. It's also built from field-replaceable units, so a broken leg or electronics module can be swapped on site rather than sending the whole robot back to a workshop.
