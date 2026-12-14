@@ -7,7 +7,6 @@ export const site = {
   links: [
     { label: 'GitHub', href: 'https://github.com/SpaceBod' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/gfenocchi/' },
-    { label: 'Instagram', href: 'https://www.instagram.com/g_fenocchi/' },
   ],
   timeline: [
     { what: 'Lead Robotics Engineer', where: 'REEF', about: 'Food robotics', when: '2026 – now' },

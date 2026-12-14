@@ -15,13 +15,6 @@ const ICONS: Record<string, ReactNode> = {
       <path d="M4.75 7v4.5M4.75 4.6v.05M7.5 11.5V7m0 2.1c0-1.2.9-2.1 2-2.1s1.75.8 1.75 2v2.5" />
     </>
   ),
-  Instagram: (
-    <>
-      <rect x="1.25" y="1.25" width="13.5" height="13.5" rx="3.75" />
-      <circle cx="8" cy="8" r="3.1" />
-      <path d="M11.9 4.1v.05" />
-    </>
-  ),
   Email: (
     <>
       <rect x="1.25" y="3" width="13.5" height="10" rx="1.5" />
