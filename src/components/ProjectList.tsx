@@ -24,7 +24,7 @@ export function ProjectList({ items }: { items: Project[] }) {
       {items.map((p) => (
         <li key={p.slug} className="border-t border-rule first:border-t-0">
           <Link
-            to={`/work/${p.slug}`}
+            to={`/projects/${p.slug}`}
             className="group grid grid-cols-[3.5rem_minmax(0,1fr)] md:grid-cols-[4.5rem_minmax(0,1fr)_auto] gap-x-6 gap-y-1 py-5 group-first:pt-0"
           >
             <span className="measure pt-[0.2rem]">{p.year}</span>

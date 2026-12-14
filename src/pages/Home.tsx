@@ -66,11 +66,11 @@ export function Home() {
       </Section>
 
       <Section
-        title="Work"
+        title="Projects"
         aside={
           projects.length > 0 && (
-            <Link to="/work" className="link text-muted">
-              All work
+            <Link to="/projects" className="link text-muted">
+              All projects
             </Link>
           )
         }

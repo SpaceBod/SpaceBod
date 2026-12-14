@@ -5,7 +5,8 @@ import './styles.css'
 import './theme'
 import { Layout } from './components/Layout'
 import { Home } from './pages/Home'
-import { Work } from './pages/Work'
+import { Navigate } from 'react-router'
+import { Projects } from './pages/Projects'
 import { ProjectPage } from './pages/Project'
 import { Photography } from './pages/Photography'
 import { AlbumPage } from './pages/Album'
@@ -17,8 +18,9 @@ const router = createBrowserRouter(
       element: <Layout />,
       children: [
         { index: true, element: <Home /> },
-        { path: 'work', element: <Work /> },
-        { path: 'work/:slug', element: <ProjectPage /> },
+        { path: 'projects', element: <Projects /> },
+        { path: 'projects/:slug', element: <ProjectPage /> },
+        { path: 'work/*', element: <Navigate to="/projects" replace /> },
         { path: 'photography', element: <Photography /> },
         { path: 'photography/:album', element: <AlbumPage /> },
         { path: '*', element: <NotFound /> },

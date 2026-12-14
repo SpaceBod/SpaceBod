@@ -129,6 +129,7 @@ export function AsciiCanvas({
     }
 
     const render = (now: number) => {
+      if (!(w > 0 && h > 0 && cols > 0 && rows > 0)) return
       const t = (now - start) / 1000
       const dt = Math.min(0.1, (now - last) / 1000)
       last = now

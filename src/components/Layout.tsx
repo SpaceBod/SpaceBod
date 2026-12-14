@@ -3,7 +3,7 @@ import { site } from '../site'
 import { setTheme, useTheme } from '../theme'
 
 const nav = [
-  { to: '/work', label: 'Work' },
+  { to: '/projects', label: 'Projects' },
   { to: '/photography', label: 'Photography' },
 ]
 

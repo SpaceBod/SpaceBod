@@ -22,7 +22,7 @@ npm run build    # typecheck + production build into dist/
 
 ### Projects
 
-Copy `src/content/projects/example-robot-cell.md`, rename it (the file name is the URL), and fill in the front matter.
+Copy one of the files in `src/content/projects/`, rename it (the file name is the URL), and edit the front matter: `title`, `year`, `summary`, `role`, `where`, `period`, `tags`, `links`, `cover`, `draft` and `order`.
 `draft: true` keeps it off the live site. Files starting with `_` are ignored.
 
 ### Photos, option 1: in the repo
