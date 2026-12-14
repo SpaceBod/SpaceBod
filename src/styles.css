@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/mona-sans/wdth.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme {
+  --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-ground: oklch(0.145 0.004 75);
+  --color-raised: oklch(0.185 0.005 75);
+  --color-rule: oklch(0.28 0.006 75);
+  --color-faint: oklch(0.52 0.008 80);
+  --color-muted: oklch(0.7 0.008 80);
+  --color-chalk: oklch(0.935 0.008 85);
+  --color-sanguine: oklch(0.62 0.15 36);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme='light'] {
+  --color-ground: oklch(0.973 0.006 85);
+  --color-raised: oklch(0.935 0.007 85);
+  --color-rule: oklch(0.86 0.008 80);
+  --color-faint: oklch(0.55 0.009 80);
+  --color-muted: oklch(0.42 0.009 80);
+  --color-chalk: oklch(0.2 0.006 75);
+  --color-sanguine: oklch(0.55 0.16 36);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-chalk);
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-rule) var(--color-ground);
+    color-scheme: dark;
+    scrollbar-gutter: stable;
+  }
+  ::selection {
+    background: var(--color-sanguine);
+    color: var(--color-ground);
+  }
+  :focus-visible {
+    outline: 1.5px solid var(--color-sanguine);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    caret-color: var(--color-sanguine);
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--color-rule);
+  transition: text-decoration-color 200ms var(--ease-out-expo), color 200ms var(--ease-out-expo);
+  &:hover {
+    text-decoration-color: var(--color-sanguine);
+    color: var(--color-chalk);
+  }
+}
+
+@utility measure {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-faint);
+}
+
+@layer components {
+  .prose-body {
+    max-width: 68ch;
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+  .prose-body > * + * { margin-top: 1.1em; }
+  .prose-body h2, .prose-body h3 {
+    color: var(--color-chalk);
+    font-weight: 560;
+    font-stretch: 106%;
+    letter-spacing: -0.01em;
+    margin-top: 2.2em;
+    line-height: 1.25;
+  }
+  .prose-body h2 { font-size: 1.35rem; }
+  .prose-body h3 { font-size: 1.1rem; }
+  .prose-body a {
+    color: var(--color-chalk);
+    text-decoration: underline 1px var(--color-rule);
+    text-underline-offset: 0.25em;
+  }
+  .prose-body a:hover { text-decoration-color: var(--color-sanguine); }
+  .prose-body strong { color: var(--color-chalk); font-weight: 600; }
+  .prose-body ul { list-style: none; padding-left: 0; }
+  .prose-body ul li { padding-left: 1.25em; position: relative; }
+  .prose-body ul li::before { content: '–'; position: absolute; left: 0; color: var(--color-faint); }
+  .prose-body ol { list-style: decimal; padding-left: 1.25em; }
+  .prose-body code { font-family: var(--font-mono); font-size: 0.86em; color: var(--color-chalk); }
+  .prose-body pre {
+    background: var(--color-raised);
+    border: 1px solid var(--color-rule);
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .prose-body img { width: 100%; height: auto; border-radius: 2px; margin-block: 2em; }
+  .prose-body blockquote { border-left: 1px solid var(--color-rule); padding-left: 1.25em; color: var(--color-chalk); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: blur(0); }
+}
