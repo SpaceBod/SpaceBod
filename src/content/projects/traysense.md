@@ -17,6 +17,8 @@ I worked on both the analysis and the firmware. On the analysis side, that meant
 
 Load-cell data from a working kitchen is noisy, and a utensil set down on the tray looks a lot like a portion being taken. I settled on a median filter followed by a Savitzky-Golay filter, which smooths the signal while keeping edges sharp. The parameters came from a grid search that scored each pair on noise against smoothness. A moving average was ruled out because it turns clean steps into ramps, and steps were exactly what we were looking for. Noise fell by about half.
 
+![PELT stable and active regions for 25 median and Savitzky-Golay filter combinations over the same eight minutes of service](traysense/filter-grid.webp)
+
 ## Finding the steps
 
 Every portion served shows up as a step down in weight. To find those steps I used PELT, a change-point algorithm that locates the optimal set of breakpoints in roughly linear time. The library we started with, ruptures, was too slow, so I wrote my own in NumPy. Prefix sums make the cost of any segment O(1), and pruning discards candidates that can never win. Here's a simplified version:

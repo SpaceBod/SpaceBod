@@ -88,14 +88,14 @@ export function ProjectPage() {
             <h1 className="text-[clamp(2.2rem,4.6vw,3.8rem)] font-[470] leading-[1] tracking-[-0.035em] [font-stretch:112%]">{p.title}</h1>
             {p.summary && <p className="mt-5 max-w-[42rem] text-[1.1rem] text-muted leading-relaxed">{p.summary}</p>}
           </header>
-          {p.cover && <img src={p.cover} alt="" className="mt-12 w-full max-w-5xl bg-raised" />}
           <div className="mt-12 grid gap-y-12 xl:grid-cols-[minmax(0,44rem)_minmax(14rem,20rem)] xl:gap-x-16 2xl:gap-x-24">
-            <div className="xl:order-2">
+            {p.cover && <img src={p.cover} alt="" className="w-full xl:col-start-1 xl:row-start-1" />}
+            <div className="xl:col-start-2 xl:row-start-1 xl:row-span-2">
               <div className="xl:sticky xl:top-24">
                 <Facts p={p} />
               </div>
             </div>
-            <div className="prose-body min-w-0 [&>h2]:scroll-mt-24" dangerouslySetInnerHTML={{ __html: p.html }} />
+            <div className="prose-body min-w-0 xl:col-start-1 [&>h2]:scroll-mt-24" dangerouslySetInnerHTML={{ __html: p.html }} />
           </div>
         </div>
       </div>

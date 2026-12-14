@@ -19,6 +19,8 @@ The line's software went through three versions during my time there. The first 
 
 In the serial version, each station had its own Raspberry Pi running ROS 2 to drive that station's microcontrollers. A central Pi coordinated them all, sending each station its steps for every order and keeping track of every bowl and device. Stations could be added, removed or swapped without touching the rest of the line. Each one was also split into substations, so two bowls could pass through at once, which raised throughput.
 
+<img class="line-art" src="/images/fusion-station-spin.webp" alt="Line drawing of a Fusion station turning through a full rotation" width="720" height="697">
+
 The hard part was state. Every Pi held its own view of orders, bowls and devices, and those views had to stay in agreement, even when a station faulted halfway through an order and had to recover without losing the bowl.
 
 ## The serial protocol

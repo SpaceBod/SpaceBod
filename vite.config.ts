@@ -17,7 +17,17 @@ function markdown(): Plugin {
       const m = code.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/)
       const data = m ? (parse(m[1]) ?? {}) : {}
       const html = marked.parse(m ? m[2] : code, { async: false })
-      return { code: `export default ${JSON.stringify({ data, html })}`, map: null }
+      // Relative images go through vite-imagetools, so they're resized and compressed at build time.
+      const imports: string[] = []
+      const parts = html.split(/(<img src=")(?![a-z]+:|\/)([^"]+)(")/)
+      const expr = parts
+        .map((part, i) => {
+          if (i % 4 !== 2) return JSON.stringify(part)
+          imports.push(`import __img${imports.length} from ${JSON.stringify(`./${part}?w=1200&withoutEnlargement&format=webp`)}`)
+          return `__img${imports.length - 1}`
+        })
+        .join(' + ')
+      return { code: `${imports.join('\n')}\nexport default { data: ${JSON.stringify(data)}, html: ${expr} }`, map: null }
     },
   }
 }

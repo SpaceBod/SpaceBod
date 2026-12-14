@@ -15,11 +15,18 @@ Most of my PCB work has been for the robots at KAIKAKU, with personal projects a
 
 The electronics on [Fusion](/projects/fusion) are built around one idea: a core controller with plug-in expansion boards. The mainboard carries an ESP32-S3 and two expansion slots, each exposing analog and digital pins, a dedicated UART and shared I2C and SPI buses. The expansion boards do the machine-specific work, with DC motor drivers, stepper drivers and load-cell amplifiers. A dispenser and a conveyor use the same mainboard with different boards plugged in.
 
+![The mainboard, with its two expansion slots](pcb-design/mainboard.webp)
+
 Building one controller in volume, instead of a different board for every machine, keeps part costs down. It also keeps the system flexible, because a new machine is mostly a new combination of existing boards. The firmware is built the same way, from reusable pieces.
+
+![Stepper motor driver expansion board](pcb-design/stepper-driver.webp)
+![Four-channel load-cell ADC expansion board](pcb-design/load-cell-adc.webp)
 
 ## Design iterations
 
 I worked on several iterations of the mainboard and the expansion boards, solving problems as they came up. The motor drivers gained inrush current limiting, so the surge when a driver powers up doesn't upset the rest of the system. I also designed a custom serial multiplexer hub that links the controllers to their host and distributes power to every board.
+
+![Serial hub board](pcb-design/serial-hub.webp)
 
 The most recent board is an ESP32-S3 controller with 100 Mbps Ethernet, built for Fusion's move to a native Ethernet stack.
 
