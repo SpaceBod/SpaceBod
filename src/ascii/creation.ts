@@ -1,4 +1,4 @@
-import { accentInk, type Frame, type Scene } from './AsciiCanvas'
+import { accentInk, type Frame, type Label, type Scene } from './AsciiCanvas'
 import leftUrl from './assets/hand-left.png'
 import rightUrl from './assets/hand-right.png'
 
@@ -7,6 +7,7 @@ const RIGHT = { src: rightUrl, handPx: 330 }
 const GAP = { min: 0.02, max: 0.2 }
 const LOOP_S = 7
 const HOVER_GAP = 0.008
+const CREDIT = { text: 'made by me', y: 355 }
 
 type Hand = {
   img: HTMLCanvasElement
@@ -43,9 +44,11 @@ async function loadHand(src: string, handPx: number, reaching: 'left' | 'right')
   const tip = { x, y: inked(x) }
 
   ctx.globalCompositeOperation = 'destination-in'
-  const g = reaching === 'right' ? ctx.createLinearGradient(0, 0, w * 0.35, 0) : ctx.createLinearGradient(w, 0, w * 0.65, 0)
-  g.addColorStop(0, 'rgba(0,0,0,0)')
-  g.addColorStop(1, 'rgba(0,0,0,1)')
+  const g = reaching === 'right' ? ctx.createLinearGradient(0, 0, w * 0.15, 0) : ctx.createLinearGradient(w, 0, w * 0.85, 0)
+  for (let i = 0; i <= 12; i++) {
+    const t = i / 12
+    g.addColorStop(t, `rgba(0,0,0,${t * t * (3 - 2 * t)})`)
+  }
   ctx.fillStyle = g
   ctx.fillRect(0, 0, w, h)
   return { img: c, tip, handPx }
@@ -63,6 +66,7 @@ export function createCreation(): Scene {
   })
 
   let near = 0
+  let credit: Label | null = null
 
   const pose = (G: { x: number; y: number }, L: number, phase: number, hover: number) => {
     const loop = lerp(GAP.max, GAP.min, 0.5 - 0.5 * Math.cos(phase))
@@ -79,6 +83,8 @@ export function createCreation(): Scene {
     const reachR = (right.img.width - right.tip.x) / right.handPx
     const G = { x: f.w * (wide ? 0.54 : 0.55), y: f.h * (wide ? 0.34 : 0.3) }
     const L = Math.max(wide ? Math.min(f.w * 0.27, f.h * 0.45) : f.w * 0.33, (f.w * 1.03 - G.x) / reachR)
+    const sR = L / right.handPx
+    credit = { text: CREDIT.text, x: f.w - (f.w >= 768 ? 40 : 24), y: G.y + (CREDIT.y - right.tip.y) * sR, tone: 'dim', align: 'right' }
 
     const d = f.pointer.active ? Math.hypot(f.pointer.x - G.x, f.pointer.y - G.y) / L : 9
     near = lerp(near, clamp(1.5 - d * 0.9, 0, 1), 1 - Math.exp(-f.dt * 3))
@@ -131,5 +137,7 @@ export function createCreation(): Scene {
     }
   }
 
-  return { draw, ready }
+  const labels = (): Label[] => (credit ? [credit] : [])
+
+  return { draw, labels, ready }
 }

@@ -8,6 +8,7 @@ import { usePhotoLibrary } from '../content/photos'
 import { Section } from '../components/Section'
 import { ProjectList } from '../components/ProjectList'
 import { Skills } from '../components/Skills'
+import { SocialLinks } from '../components/SocialLinks'
 
 const HERO_LABEL =
   'An ASCII drawing of a robot hand reaching for a human hand, after The Creation of Adam. The fingertips drift close and apart without touching, and come closer when the pointer is near.'
@@ -27,14 +28,17 @@ export function Home() {
           className="absolute inset-0"
           label={HERO_LABEL}
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 px-6 md:px-10 pb-10 md:pb-14">
-          <h1 className="text-[clamp(2.6rem,6vw,5.4rem)] font-[470] leading-[0.94] tracking-[-0.04em] [font-stretch:116%]">
-            Gian-Luca
-            <br />
-            Fenocchi
-          </h1>
-          <p className="mt-6 text-[1.15rem] text-chalk">{site.tagline}</p>
-          <p className="mt-2 max-w-[29rem] text-muted leading-relaxed">{site.intro}</p>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-10 gap-y-8 px-6 md:px-10 pb-10 md:pb-14">
+          <div>
+            <h1 className="text-[clamp(2.6rem,6vw,5.4rem)] font-[470] leading-[0.94] tracking-[-0.04em] [font-stretch:116%]">
+              Gian-Luca
+              <br />
+              Fenocchi
+            </h1>
+            <p className="mt-6 text-[1.15rem] text-chalk">{site.tagline}</p>
+            <p className="mt-2 max-w-[29rem] text-muted leading-relaxed">{site.intro}</p>
+          </div>
+          <SocialLinks className="pointer-events-auto" />
         </div>
       </section>
 
