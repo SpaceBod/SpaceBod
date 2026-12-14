@@ -37,9 +37,25 @@ Each payload was a single protobuf message carrying commands and responses for e
 
 The microcontrollers are ESP32-S3s running FreeRTOS on a controller board with two expansion slots. The firmware is assembled from small, reusable tasks for DC motors, steppers, load cells, distance sensors and beam breaks. Each machine is simply a combination of those tasks, so adding a new one is mostly configuration. CI builds all six device types on every push.
 
-Dispensing solids by weight took the most work. A load cell on a moving machine is noisy, and food rarely flows evenly. The load cells are read through a 24-bit ADC, filtered with a Kalman filter and calibrated per board. The dispenser follows a four-stage speed profile (accelerate, coast, slow down, fine) and keeps a running estimate of how many grams come out per degree of rotation, so it adapts to each ingredient as it goes. It also waits for the reading to settle before declaring a dispense finished, so it never stops on a reading taken while food is still falling.
+The load cells are read through a 24-bit ADC and calibrated per board. To get boards through production, I wrote test-bench firmware and two small tools: a PyQt app for calibrating load cells, and a Flutter app that drives a dispenser over Bluetooth and displays motor and dispense statistics.
 
-To get boards through production, I wrote test-bench firmware and two small tools: a PyQt app for calibrating load cells, and a Flutter app that drives a dispenser over Bluetooth and displays motor and dispense statistics.
+## Dispensing by weight
+
+Dispensing solids by weight took the most work, and I wrote the control algorithms for it. Food rarely flows evenly, and a load cell on a moving machine is noisy.
+
+Part of the fix was mechanical. The original paddle had stepped blades, so food came out in clumps with each step. I designed a new paddle with a helical profile, and it made dispensing far more consistent. Food now comes out in a continuous stream rather than in clumps, and a steady flow is much easier to stop on target.
+
+<img class="narrow" src="fusion/helical-paddle.webp" alt="The helical dispenser paddle" loading="lazy">
+
+On the control side, two Kalman filters run on the same load-cell reading: a fast one that decides when to stop, and a smoother one for planning the paddle's speed. Both are told how much food should have landed since the last reading, which takes out most of the lag a filter normally adds.
+
+The controller also learns how many grams come out per degree of paddle rotation, updating the figure as it goes, so it adapts to whichever ingredient is loaded. That figure converts the grams still to dispense into degrees still to turn, and the paddle's speed limit follows from a braking-distance equation:
+
+```
+v = √( v_fine² + 2 · a · degrees_left )
+```
+
+Put simply, the paddle never turns faster than it can slow down from in time, where `a` is its deceleration limit and `v_fine` is the slow speed it finishes at. A dispense moves through four stages (accelerate, coast, slow down, fine) and stops a few grams short of the target, allowing for food that's still falling.
 
 ## Logging every order
 

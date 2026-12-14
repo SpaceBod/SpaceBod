@@ -19,7 +19,7 @@ function markdown(): Plugin {
       const html = marked.parse(m ? m[2] : code, { async: false })
       // Relative images go through vite-imagetools, so they're resized and compressed at build time.
       const imports: string[] = []
-      const parts = html.split(/(<img src=")(?![a-z]+:|\/)([^"]+)(")/)
+      const parts = html.split(/(<img\b[^>]*?\ssrc=")(?![a-z]+:|\/)([^"]+)(")/)
       const expr = parts
         .map((part, i) => {
           if (i % 4 !== 2) return JSON.stringify(part)

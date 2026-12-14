@@ -124,6 +124,11 @@
   /* Black line art on a transparent background, tinted to the theme's text colour. */
   .prose-body img.line-art { max-width: 32rem; margin-inline: auto; filter: invert(0.93); transition: filter 0.3s; }
   :root[data-theme='light'] .prose-body img.line-art { filter: invert(0.2); }
+  .prose-body img.narrow { max-width: 22rem; margin-inline: auto; }
+  /* Screenshots that come in a dark and a light version: show the one matching the theme. */
+  .prose-body .only-light { display: none; }
+  :root[data-theme='light'] .prose-body .only-light { display: block; }
+  :root[data-theme='light'] .prose-body .only-dark { display: none; }
   .prose-body p:has(> img + img) { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.5rem; align-items: center; margin-block: 2em; }
   .prose-body p:has(> img + img) img { margin: 0; }
   .prose-body blockquote { border-left: 1px solid var(--color-rule); padding-left: 1.25em; color: var(--color-chalk); }

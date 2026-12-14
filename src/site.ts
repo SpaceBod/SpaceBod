@@ -2,7 +2,7 @@ export const site = {
   name: 'Gian-Luca Fenocchi',
   shortName: 'Luca F',
   tagline: 'Software engineer, working in robotics.',
-  intro: 'I design and build systems end to end, from the architecture down to the firmware and PCBs underneath. Currently lead robotics engineer at REEF.',
+  intro: 'I design and build systems end to end, from the architecture down to the firmware and PCBs underneath. Currently building robots.',
   email: 'gianluca@fenocchi.net',
   links: [
     { label: 'GitHub', href: 'https://github.com/SpaceBod' },
@@ -10,7 +10,7 @@ export const site = {
   ],
   timeline: [
     { what: 'Lead Robotics Engineer', where: 'REEF', about: 'Food robotics', when: '2026 – now' },
-    { what: 'PCB Designer', where: 'Freelance', about: 'Custom boards, up to MIL spec', when: '2025 – now' },
+    { what: 'PCB Designer', where: 'Freelance', about: 'Custom boards', when: '2025 – now' },
     { what: 'Lead Software Engineer', where: 'KAIKAKU', about: 'Food robotics', when: '2024 – 2026' },
     { what: 'Software Developer, intern then part-time', where: 'Cordel', about: 'AI railway inspection', when: '2023 – 2024' },
     { what: 'MEng Electronic & Information Engineering', where: 'Imperial College London', about: 'Focus on AI/ML and robotics', when: '2020 – 2024' },

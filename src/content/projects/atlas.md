@@ -15,6 +15,10 @@ Atlas is the web console for REEF's robot cells, which I designed and built. Bef
 
 The console is a React app with a 3D view of the cell. Behind it sit an API on AWS Lambda, a Postgres database and infrastructure defined as code with AWS CDK. Every request and response type is declared once, as a zod schema in a shared package, and the API spec is generated from those schemas. Because the console, the backend and the software on every cell all depend on that single definition, a field renamed in one place but not the others fails as a type error at build time, not as a broken robot on site.
 
+<img class="only-dark" src="atlas/cell-dark.webp" alt="Atlas's 3D view of a cell, with the arm, freezers, ovens, thermal check and drop-off point" loading="lazy">
+
+<img class="only-light" src="atlas/cell-light.webp" alt="Atlas's 3D view of a cell, with the arm, freezers, ovens, thermal check and drop-off point" loading="lazy">
+
 ## How robots sign in
 
 Every cell has its own certificate, which it exchanges through AWS IoT for short-lived credentials and then uses to sign its API calls. The access policy is bound to the cell's identity, so a cell can only ever read its own deployment. Adding a new cell comes down to running a provisioning script, which also handles certificate rotation and revocation. Staff sign in with their Google accounts.
