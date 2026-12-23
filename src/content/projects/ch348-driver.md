@@ -34,9 +34,9 @@ I got this wrong at first. An early test suggested the chip could queue 64 KB pe
 
 ## A clock shared by seven ports
 
-Seven of the eight ports share one clock, which has a slow mode and a fast mode. When the clock changes mode, the other ports end up at the wrong speed, even though the chip confirms the right one. The driver keeps track of the mode and sets closed ports to a speed that suits it, so opening or closing a port doesn't disturb its neighbours.
+Seven of the eight ports share one clock, which has a slow mode and a fast mode. When the clock changes mode, the other ports end up at the wrong speed, even though the chip confirms the right one. The driver keeps track of the mode and sets closed ports to a speed that suits it, so opening or closing a port at everyday speeds doesn't disturb its neighbours.
 
-One limit remains. If one of the seven needs the fast mode while others are running slowly, the switch can damage data already on the move. The first port has its own clock, so a fast device belongs there.
+Switching modes is still a weak spot. If one of the seven needs the fast mode while others are running slowly, the switch can damage data already on the move, and going back to slow speeds afterwards can cost each of the other ports one message. The first port has its own clock, so a fast device belongs there.
 
 ## Testing all eight
 
@@ -66,6 +66,14 @@ For the final tests I looped every port back to itself, so whatever went out had
 
 One port reaches 92% of the line rate and eight reach 82% each. The chip pauses briefly between packets, and the pauses grow as more ports run. That costs time but not data. At 115200 baud, a far more common speed, all eight ports reach over 99%.
 
+## Sleeping mid-stream
+
+When the Mac goes to sleep, the driver stops taking new data, lets the chip send what it's holding and sets its unfinished USB transfers aside. On waking, it sets up the clock and every port again, then carries on where it left off, so programs don't have to reopen their ports.
+
+The hard part was knowing when the chip was ready again. While it works through its settings it also reports that its ports are empty, and sending on one of those reports overfills it and swaps bytes. Waiting a fixed 2 ms wasn't enough. Now the driver asks each open port for its status and sends nothing until they've all answered.
+
+It has passed 28 simulated sleeps and one real one of 16 seconds, all with eight ports busy and no wrong bytes.
+
 ## What's left
 
-The driver uses 24% of one CPU core with eight ports running, above the 15% I was aiming for. Oddly, four ports use more, at 39%, and I don't know why yet. It also has code for two four-port chips from the same family, the CH344 and CH9344, but I haven't had either to test on. Sleep and wake are untested too.
+The driver uses 24% of one CPU core with eight ports running, above the 15% I was aiming for. Oddly, four ports use more, at 39%, and I don't know why yet. It also has code for two four-port chips from the same family, the CH344 and CH9344, but I haven't had either to test on. I also still need to test a longer sleep, where the Mac may cut power to the board.
