@@ -5,6 +5,9 @@ summary: A local app for writing the technical file a machine needs for CE and U
 role: Personal project
 period: 2026
 tags: [TypeScript, React, MCP, SQLite]
+links:
+  - label: Repository
+    href: https://github.com/SpaceBod/annex
 cover: annex.webp
 order: 3
 ---
@@ -13,7 +16,7 @@ Annex is a local app for writing the technical file behind a CE or UKCA mark. A 
 
 I started it while drafting the technical file for [ARK](/projects/ark-talos). The requirements are split between a regulation, dozens of standards you buy one at a time, and guidance that assumes you've done this before. Most teams keep the file in Word documents and a spreadsheet, and then it's hard to say how close they are to signing, or which test reports a design change has just made out of date. Annex links all of it together so those questions have answers.
 
-The screenshots are from a demo project for a made-up humanoid robot cell. The one at the top is the whole app: the sidebar walks through the file in the order you build it, from the machine and its parts to the chapters, with ways to explore the links and the reference library below. The ones further down are close-ups.
+The screenshots are from a demo project for a made-up humanoid robot cell. The one at the top is the whole app: the sidebar walks through the file in the order you build it, from the machine and its parts to the chapters, with ways to explore the links and the reference library below. The ones further down are close-ups. The code is [on GitHub](https://github.com/SpaceBod/annex), and `pnpm annex demo` opens the same project.
 
 ## The file format
 
@@ -31,7 +34,7 @@ The home screen says whether the declaration can be signed yet. Below that, ever
 
 From any item you can follow the chain from the essential requirement through the hazard, measures and components to the test report that proves it, and see where it breaks. The "If it changes" tab goes the other way and lists everything a change would make suspect. Swap a part, and it shows which test reports need another look.
 
-![Close-up of trace and impact for a hazard, with counts for each step of the chain and the essential requirements, requirement, measures and components it runs through](annex/trace.webp)
+![Close-up of trace and impact for a hazard, with counts for each step of the chain, a warning that one item along it has open issues, and the essential requirements, requirement, measures and components it runs through](annex/trace.webp)
 
 The link map draws the same graph around one item. The hazard's card shows its risk before and after measures, here 33 down to 14.
 
@@ -39,7 +42,9 @@ The link map draws the same graph around one item. The hazard's card shows its r
 
 ## Evidence
 
-When someone reviews a test report or certificate, Annex stores the file's SHA-256 hash. If the file changes later, it's flagged as stale until someone reviews it again, so a report edited after approval doesn't keep that approval. ![Close-up of the evidence list, with one test report flagged because its file changed after review, and a certificate held up by an open task](annex/evidence.webp)
+When someone reviews a test report or certificate, Annex stores the file's SHA-256 hash. If the file changes later, it's flagged as stale until someone reviews it again, so a report edited after approval doesn't keep that approval.
+
+![Close-up of the evidence list, with one test report flagged because its file changed after review, and a certificate held up by an open task](annex/evidence.webp)
 
 A requirement only shows as verified once the evidence behind it is approved and current. Having a test report linked isn't enough. The essential requirements page counts each one by how far along it is.
 
@@ -55,7 +60,7 @@ A clause reference opens the clause next to the official PDF page, with the cite
 
 ## AI help
 
-Claude can work on the file from inside the app, or from Claude Code through an MCP server with 23 tools. For each question, a planner decides how much to read and shows why. A specific question gets the item, its links and the clauses they cite. A question about one document as a whole reads that document, cached for follow-ups. Finding gaps goes through every clause in scope, twelve at a time, so none are skipped. Only the context for that question is sent to Claude, and each document's licence sets whether that context can include its full text, short quotes or only the clause number.
+Claude can work on the file from inside the app, or from Claude Code through an MCP server with 25 tools. For each question, a planner decides how much to read and shows why. A specific question gets the item, its links and the clauses they cite. A question about one document as a whole reads that document, cached for follow-ups. Finding gaps goes through every clause in scope, twelve at a time, so none are skipped. Only the context for that question is sent to Claude, and each document's licence sets whether that context can include its full text, short quotes or only the clause number.
 
 Answers have to cite clauses with verbatim quotes. Annex looks each quote up on the page it names and flags any it can't find. It also compares the rest of each sentence with the text it cites, using fixed rules rather than a model. It checks numbers and units, PL and SIL levels, standard and clause numbers, dates, and whether the source says "shall", "should" or "may". To test the rules I changed facts in saved answers one at a time. They caught 44 of 49 wrong clause numbers, 20 of 23 wrong values and all 4 wrong dates. Changing "is" to "is not" in a description was almost never caught, because that can't be checked reliably without a model. Each sentence gets a label for how far it was checked, so a quote that exists in the source doesn't make the sentence around it look verified.
 
